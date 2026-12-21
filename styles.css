@@ -59,6 +59,87 @@ h1 {
   font-weight: 600;
 }
 
+.players-panel {
+  margin: 0 auto 1.5rem;
+  padding: 1rem;
+  border: 1px solid #e6e4dc;
+  border-radius: 0.85rem;
+  text-align: left;
+}
+
+.players-panel h2,
+.players-panel h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.players-panel h3 {
+  margin-top: 1rem;
+}
+
+.players-status {
+  margin: 0;
+  color: #72766e;
+  font-size: 0.9rem;
+}
+
+.player-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: #555b52;
+}
+
+.player-row button {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #597b57;
+  border-radius: 999px;
+  background: transparent;
+  color: #466345;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.player-row button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.name-label {
+  display: block;
+  margin: 1rem 0 0.35rem;
+  color: #555b52;
+  text-align: left;
+  font-weight: 600;
+}
+
+#player-name {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d5d7cf;
+  border-radius: 0.6rem;
+  background: #fffefa;
+  color: inherit;
+  font: inherit;
+}
+
+#player-name:focus-visible,
+.player-row button:focus-visible {
+  outline: 3px solid #78936d;
+  outline-offset: 3px;
+}
+
 .board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

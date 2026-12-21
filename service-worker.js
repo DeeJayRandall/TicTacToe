@@ -1,4 +1,4 @@
-const CACHE_NAME = "tictactoe-game-v6";
+const CACHE_NAME = "tictactoe-game-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
