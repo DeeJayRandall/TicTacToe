@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f4f0">
-    <meta name="description" content="Play tic tac toe against the computer.">
+    <meta name="description" content="Play tic tac toe against the computer or a friend.">
     <title>Tic Tac Toe</title>
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -33,9 +33,20 @@
           <button class="cell" type="button" aria-label="Row 3, column 3"></button>
         </div>
         <button id="restart" class="restart" type="button">New game</button>
+        <button id="share-game" class="share" type="button">Play a friend</button>
       </section>
     </main>
     <script src="./game.js"></script>
+    <script type="module" src="./multiplayer.js"></script>
+    <dialog id="share-dialog" aria-labelledby="share-title">
+      <div class="share-dialog-content">
+        <button id="close-share" class="close-share" type="button" aria-label="Close">×</button>
+        <h2 id="share-title">Your game is ready</h2>
+        <p>Have your friend scan this code to join your game.</p>
+        <div id="qr-code" class="qr-code" aria-label="QR code for your game"></div>
+        <button id="copy-link" class="restart" type="button">Copy invite link</button>
+      </div>
+    </dialog>
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {

@@ -100,7 +100,9 @@ h1 {
 }
 
 .cell:focus-visible,
-.restart:focus-visible {
+.restart:focus-visible,
+.share:focus-visible,
+.close-share:focus-visible {
   outline: 3px solid #78936d;
   outline-offset: 3px;
 }
@@ -120,6 +122,76 @@ h1 {
 
 .restart:hover {
   background: #466345;
+}
+
+.share {
+  margin: 1.5rem 0 0 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid #597b57;
+  border-radius: 999px;
+  background: transparent;
+  color: #466345;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.share:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+dialog {
+  width: min(90vw, 23rem);
+  padding: 0;
+  border: 1px solid #e6e4dc;
+  border-radius: 1.25rem;
+  background: #fffefa;
+  color: inherit;
+  text-align: center;
+  box-shadow: 0 1rem 3rem rgb(32 35 31 / 18%);
+}
+
+dialog::backdrop {
+  background: rgb(32 35 31 / 45%);
+}
+
+.share-dialog-content {
+  position: relative;
+  padding: 2rem;
+}
+
+.share-dialog-content h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.share-dialog-content p {
+  margin: 0.75rem 0 1.25rem;
+  color: #72766e;
+}
+
+.qr-code {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+}
+
+.qr-code img,
+.qr-code canvas {
+  max-width: 100%;
+}
+
+.close-share {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  border: 0;
+  background: transparent;
+  color: #555b52;
+  font: inherit;
+  font-size: 1.75rem;
+  cursor: pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {

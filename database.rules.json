@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "games": {
+      "$gameId": {
+        ".read": "auth != null && (data.child('players/x').val() == auth.uid || data.child('players/o').val() == auth.uid || data.child('players/o').val() == null)",
+        ".write": "auth != null && newData.exists() && ((!data.exists() && newData.child('players/x').val() == auth.uid && newData.child('players/o').val() == null) || (data.child('players/x').val() == auth.uid && newData.child('players/x').val() == data.child('players/x').val() && newData.child('players/o').val() == data.child('players/o').val()) || (data.child('players/o').val() == auth.uid && newData.child('players/x').val() == data.child('players/x').val() && newData.child('players/o').val() == data.child('players/o').val()) || (data.child('status').val() == 'waiting' && data.child('players/o').val() == null && newData.child('players/x').val() == data.child('players/x').val() && newData.child('players/o').val() == auth.uid))"
+      }
+    }
+  }
+}

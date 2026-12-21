@@ -1,9 +1,11 @@
-const CACHE_NAME = "tictactoe-game-v3";
+const CACHE_NAME = "tictactoe-game-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./game.js",
+  "./multiplayer.js",
+  "./firebase-config.js",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",
