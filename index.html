@@ -21,6 +21,13 @@
 
       <section class="game" aria-label="Tic tac toe game">
         <p id="game-status" class="status" role="status" aria-live="polite"></p>
+        <section class="players-panel" aria-labelledby="players-title">
+          <h2 id="players-title">Players online</h2>
+          <p id="players-status" class="players-status" role="status" aria-live="polite">Connect to see who's playing.</p>
+          <ul id="player-list" class="player-list"></ul>
+          <h3 id="challenges-title">Challenges</h3>
+          <ul id="challenge-list" class="player-list"></ul>
+        </section>
         <div class="board" role="group" aria-label="Game board">
           <button class="cell" type="button" aria-label="Row 1, column 1"></button>
           <button class="cell" type="button" aria-label="Row 1, column 2"></button>
@@ -46,6 +53,15 @@
         <div id="qr-code" class="qr-code" aria-label="QR code for your game"></div>
         <button id="copy-link" class="restart" type="button">Copy invite link</button>
       </div>
+    </dialog>
+    <dialog id="name-dialog" aria-labelledby="name-title">
+      <form id="name-form" class="share-dialog-content">
+        <h2 id="name-title">What should we call you?</h2>
+        <p>Your name will be shown to other players who are online.</p>
+        <label class="name-label" for="player-name">Your name</label>
+        <input id="player-name" name="name" type="text" maxlength="32" autocomplete="nickname" required>
+        <button class="restart" type="submit">Join the players</button>
+      </form>
     </dialog>
     <script>
       if ("serviceWorker" in navigator) {
