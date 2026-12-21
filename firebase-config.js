@@ -6,5 +6,6 @@ const firebaseConfig = {
   storageBucket: "tictactoe-41169.firebasestorage.app",
   messagingSenderId: "187420465112",
   appId: "1:187420465112:web:d4f0f0f00de068151584ad",
-  measurementId: "G-W0KMF0W6NN"
+  measurementId: "G-W0KMF0W6NN",
+  databaseURL: "https://tictactoe-41169-default-rtdb.firebaseio.com/"
 };
