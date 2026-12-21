@@ -65,8 +65,24 @@
     </dialog>
     <script>
       if ("serviceWorker" in navigator) {
+        const updateServiceWorker = () => {
+          navigator.serviceWorker.getRegistration().then((registration) => {
+            if (registration) return registration.update();
+          }).catch((error) => {
+            console.error("Unable to check for app updates:", error);
+          });
+        };
+
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./service-worker.js");
+          navigator.serviceWorker.register("./service-worker.js")
+            .then((registration) => registration.update())
+            .catch((error) => {
+              console.error("Unable to register the app service worker:", error);
+            });
+        });
+
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) updateServiceWorker();
         });
       }
     </script>

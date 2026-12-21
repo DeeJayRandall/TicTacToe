@@ -17,6 +17,10 @@ python3 -m http.server 8000
 Open `http://localhost:8000` in a browser. To install it on a phone, host it over
 HTTPS and open the URL in the phone's browser.
 
+The installed app checks for updates when opened and when brought back to the
+foreground. With an internet connection, app files refresh automatically; cached
+files remain available when offline.
+
 ## Enable online games
 
 Online games use Firebase Authentication and Realtime Database. Configure a Firebase
