@@ -1,10 +1,13 @@
-const CACHE_NAME = "tictactoe-hello-world-v1";
+const CACHE_NAME = "tictactoe-hello-world-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./manifest.webmanifest",
   "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (event) => {
