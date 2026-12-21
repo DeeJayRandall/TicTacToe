@@ -52,6 +52,11 @@ jobs:
           git cat-file -e "${REVIEW_BASE}^{commit}"
           git cat-file -e "${REVIEW_HEAD}^{commit}"
           git merge-base "$REVIEW_BASE" "$REVIEW_HEAD" >/dev/null
+          if git diff --quiet "${REVIEW_BASE}...${REVIEW_HEAD}" --; then
+            echo "The selected review range contains no changed files." >&2
+            echo "Use a base that is an ancestor of the head with at least one change." >&2
+            exit 1
+          fi
 
       - name: Review changes with Codex
         id: codex
