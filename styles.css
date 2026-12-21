@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #eff6ff;
-  color: #172554;
+  background: #f5f4f0;
+  color: #20231f;
 }
 
 * {
@@ -15,36 +15,118 @@ body {
   margin: 0;
   display: grid;
   place-items: center;
-  padding: 1.5rem;
+  padding: 1.25rem;
 }
 
 main {
-  width: min(100%, 32rem);
-  padding: clamp(2rem, 10vw, 4rem);
-  border: 1px solid #bfdbfe;
-  border-radius: 1.5rem;
-  background: #fff;
-  box-shadow: 0 1rem 3rem rgb(23 37 84 / 10%);
+  width: min(100%, 29rem);
+  padding: clamp(1.75rem, 8vw, 3rem);
+  border: 1px solid #e6e4dc;
+  border-radius: 1.25rem;
+  background: #fffefa;
+  box-shadow: 0 1rem 3rem rgb(32 35 31 / 8%);
   text-align: center;
 }
 
 .eyebrow {
-  margin: 0 0 0.75rem;
-  color: #2563eb;
+  margin: 0 0 0.5rem;
+  color: #597b57;
   font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(2rem, 9vw, 3.5rem);
+  font-size: clamp(2.2rem, 9vw, 3rem);
   line-height: 1.1;
 }
 
-main > p:last-child {
-  margin: 1rem 0 0;
-  color: #475569;
-  font-size: 1.05rem;
+.subtitle {
+  margin: 0.65rem 0 0;
+  color: #72766e;
+}
+
+.game {
+  margin-top: 2rem;
+}
+
+.status {
+  min-height: 1.75rem;
+  margin: 0 0 1rem;
+  color: #555b52;
+  font-weight: 600;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  width: min(100%, 21rem);
+  margin: 0 auto;
+}
+
+.cell {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #e8e7df;
+  border-radius: 0.85rem;
+  background: #f8f7f2;
+  color: #597b57;
+  font: inherit;
+  font-size: clamp(2.5rem, 15vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cell:not(:disabled):hover {
+  transform: translateY(-2px);
+  background: #f0f1e9;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell.winning {
+  border-color: #b7c9a9;
+  background: #e8efdf;
+}
+
+.cell:focus-visible,
+.restart:focus-visible {
+  outline: 3px solid #78936d;
+  outline-offset: 3px;
+}
+
+.restart {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: #597b57;
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.restart:hover {
+  background: #466345;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

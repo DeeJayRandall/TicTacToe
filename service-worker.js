@@ -1,8 +1,9 @@
-const CACHE_NAME = "tictactoe-hello-world-v2";
+const CACHE_NAME = "tictactoe-game-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
+  "./game.js",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",
@@ -24,7 +25,7 @@ self.addEventListener("activate", (event) => {
           cacheNames
             .filter(
               (cacheName) =>
-                cacheName.startsWith("tictactoe-hello-world-") &&
+                cacheName.startsWith("tictactoe-") &&
                 cacheName !== CACHE_NAME,
             )
             .map((cacheName) => caches.delete(cacheName)),
