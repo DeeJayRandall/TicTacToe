@@ -1,6 +1,8 @@
 # TicTacToe
 
-An iPhone-friendly Progressive Web App, starting with a simple hello world page.
+An iPhone-friendly Progressive Web App for playing tic tac toe against the computer.
+The human always moves first, and their mark alternates between X and O on each
+new game.
 
 ## Run locally
 
