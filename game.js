@@ -18,6 +18,9 @@ let computerMark = "O";
 let gameOver = false;
 let computerTurn = false;
 let computerTimer;
+let multiplayerMode = false;
+let multiplayerMove;
+let multiplayerRestart;
 
 function getWinningLine(position, mark) {
   return winningLines.find((line) => line.every((index) => position[index] === mark));
@@ -25,6 +28,11 @@ function getWinningLine(position, mark) {
 
 function updateStatus(message) {
   status.textContent = message;
+}
+
+function reportMultiplayerError(error) {
+  updateStatus(`Online game error: ${error.message}`);
+  console.error(error);
 }
 
 function renderBoard() {
@@ -104,6 +112,11 @@ function handleCellClick(event) {
   const index = cells.indexOf(event.currentTarget);
   if (gameOver || computerTurn || board[index] !== "") return;
 
+  if (multiplayerMode) {
+    Promise.resolve().then(() => multiplayerMove(index)).catch(reportMultiplayerError);
+    return;
+  }
+
   board[index] = humanMark;
   if (finishIfOver(humanMark)) {
     renderBoard();
@@ -129,7 +142,35 @@ function startNewGame(alternateMark = true) {
 }
 
 cells.forEach((cell) => cell.addEventListener("click", handleCellClick));
-restartButton.addEventListener("click", () => startNewGame());
+restartButton.addEventListener("click", () => {
+  if (multiplayerMode) {
+    Promise.resolve().then(() => multiplayerRestart()).catch(reportMultiplayerError);
+    return;
+  }
+  startNewGame();
+});
 
 board = Array(9).fill("");
 startNewGame(false);
+
+window.ticTacToeGame = {
+  startMultiplayer({ mark, board: nextBoard, status: message, phase, turn, onMove, onRestart }) {
+    window.clearTimeout(computerTimer);
+    multiplayerMode = true;
+    humanMark = mark;
+    computerMark = mark === "X" ? "O" : "X";
+    multiplayerMove = onMove;
+    multiplayerRestart = onRestart;
+    this.updateMultiplayer({ board: nextBoard, status: message, phase, turn });
+    restartButton.textContent = "New game";
+  },
+  updateMultiplayer({ board: nextBoard, status: message, phase, turn }) {
+    multiplayerMode = true;
+    board = [...nextBoard];
+    gameOver = ["x-wins", "o-wins", "draw"].includes(phase);
+    computerTurn = turn !== humanMark || phase === "waiting";
+    winningLine = getWinningLine(board, phase === "x-wins" ? "X" : "O");
+    updateStatus(message);
+    renderBoard();
+  },
+};
