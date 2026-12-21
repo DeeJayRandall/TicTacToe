@@ -1,4 +1,4 @@
-const CACHE_NAME = "tictactoe-game-v4";
+const CACHE_NAME = "tictactoe-game-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -39,6 +39,27 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+
+  const requestUrl = new URL(event.request.url);
+  if (
+    requestUrl.origin === self.location.origin &&
+    requestUrl.pathname.endsWith("/firebase-config.js")
+  ) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        try {
+          const response = await fetch(event.request, { cache: "no-cache" });
+          if (response.ok) await cache.put(event.request, response.clone());
+          return response;
+        } catch (error) {
+          const cachedResponse = await cache.match(event.request);
+          if (cachedResponse) return cachedResponse;
+          throw error;
+        }
+      }),
+    );
+    return;
+  }
 
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
