@@ -39,3 +39,25 @@ rules restrict game changes to authenticated participants, presence updates to
 their owner, and challenge acceptance to the intended player; share links contain
 a random room ID. Unconfigured Firebase settings leave local play available and
 show setup instructions when connecting to online players or starting an online game.
+
+## Codex review for development branches
+
+Pushes to branches matching `dev/**` run a read-only Codex review of the branch's
+changes against `main`. Review results appear in the Actions run summary. Findings
+fail the **Codex review result** check; push a fix to rerun the review, and merge
+only after it passes.
+
+Before the first run, configure the repository:
+
+1. In **Settings → Environments**, create an environment named `codex-review`.
+   Add required reviewers (and prevent self-review), and restrict deployments to
+   branches matching `dev/**`.
+2. Add `OPENAI_API_KEY` as a secret on that environment, not as a repository-wide
+   secret. The review job waits for environment approval before it can access the
+   key.
+3. In the ruleset or branch protection for `main`, require the **Codex review
+   result** status check so a failing or missing review blocks merging.
+
+Keep the API key out of workflow files and logs. Reviewers should inspect workflow
+changes before approving an environment deployment, since anyone able to alter a
+workflow that receives the key could otherwise expose it.
