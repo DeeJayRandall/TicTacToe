@@ -41,6 +41,7 @@ jobs:
         env:
           REVIEW_BASE: ${{ github.event.inputs.base_sha || 'origin/main' }}
           REVIEW_HEAD: ${{ github.event.inputs.head_sha || github.sha }}
+          REVIEW_EVENT: ${{ github.event_name }}
         run: |
           if [[ "$REVIEW_BASE" != "origin/main" && ! "$REVIEW_BASE" =~ ^[0-9a-f]{40}$ ]]; then
             echo "Review base must be origin/main or a full commit SHA." >&2
@@ -53,7 +54,7 @@ jobs:
           git cat-file -e "${REVIEW_BASE}^{commit}"
           git cat-file -e "${REVIEW_HEAD}^{commit}"
           git merge-base "$REVIEW_BASE" "$REVIEW_HEAD" >/dev/null
-          if git diff --quiet "${REVIEW_BASE}...${REVIEW_HEAD}" --; then
+          if [[ "$REVIEW_EVENT" == "workflow_dispatch" ]] && git diff --quiet "${REVIEW_BASE}...${REVIEW_HEAD}" --; then
             echo "The selected review range contains no changed files." >&2
             echo "Use a base that is an ancestor of the head with at least one change." >&2
             exit 1
@@ -116,6 +117,31 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     steps:
+      - name: Save review result for Copilot handoff
+        env:
+          REVIEW_RESULT: ${{ needs.review.outputs.review }}
+          REVIEW_OUTCOME: ${{ needs.review.result }}
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+
+          fs.writeFileSync(
+            "codex-review-result.json",
+            JSON.stringify({
+              reviewOutcome: process.env.REVIEW_OUTCOME,
+              reviewResult: process.env.REVIEW_RESULT || "",
+            }),
+          );
+          NODE
+
+      - name: Upload review result for Copilot handoff
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: codex-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: codex-review-result.json
+          retention-days: 5
+
       - name: Publish review result and fail on findings
         env:
           REVIEW_RESULT: ${{ needs.review.outputs.review }}
