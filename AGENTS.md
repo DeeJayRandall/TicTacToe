@@ -66,13 +66,15 @@ existing no-build, static-web-app setup.
   workflow or permission changes carefully; never move credentials into source
   files, logs, or less-restricted environments.
 - When a push-triggered Codex review reports findings, the
-  `Copilot fix from Codex findings` workflow starts a Copilot cloud agent task
-  from the default branch. It gives the agent the findings as untrusted input
-  and asks it to verify them, implement applicable fixes, and open a separate
-  PR targeting the reviewed branch. It never merges automatically.
-- The handoff requires the `COPILOT_AGENT_TOKEN` Actions secret, using a
-  user-to-server token scoped to this repository with Agent tasks read/write
-  permission. Keep the token out of logs and source files. The handoff runs
-  from the default branch so source-branch workflow changes cannot access it.
-  The Agent Tasks API is in public preview and requires a Copilot Business or
-  Enterprise subscription for task creation.
+  `Copilot fix from Codex findings` workflow creates an issue and assigns it to
+  Copilot from the default branch. It gives the agent the findings as untrusted
+  input and asks it to verify them, implement applicable fixes, and open a
+  separate PR targeting the reviewed branch. It never merges automatically.
+- The handoff requires the `COPILOT_ISSUE_ASSIGNMENT_TOKEN` Actions secret,
+  using a fine-grained user token scoped to this repository with metadata read
+  and Actions, Contents, Issues, and Pull requests read/write permissions.
+  Keep the token out of logs and source files. The handoff runs from the
+  default branch so source-branch workflow changes cannot access it.
+- Copilot cloud agent availability and issue assignment require an eligible
+  Copilot plan. The direct Agent Tasks API is not used by this workflow; issue
+  assignment is a public-preview API.
